@@ -3,89 +3,567 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FD CARTALLA SERVICES LLC</title>
+    <title>YM Consulting LLC | Enterprise Systems & Advisory Architecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
     <style>
-        body {
+        /* 2026 Creative Amethyst Tech Aesthetic */
+        :root {
+            --bg-deep: #0b0813;
+            --bg-panel: #141024;
+            --accent-hot: #ff007f;
+            --accent-soft: #a855f7;
+            --text-main: #f3f1f8;
+            --text-muted: #948da3;
+            --border-glow: rgba(255, 0, 127, 0.15);
+            --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Arial', sans-serif;
-            background: #f5f5f5;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            scroll-behavior: smooth;
         }
-        .hero {
-            background: linear-gradient(135deg, #004d7a, #008793, #00bf72);
-            color: #fff;
-            padding: 60px 20px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 2.8em;
-            margin-bottom: 10px;
-        }
-        .hero p {
-            font-size: 1.2em;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .content {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #006064;
-            margin-top: 30px;
-        }
-        p, li {
-            font-size: 1.1em;
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
             line-height: 1.6;
         }
-        ul {
-            padding-left: 20px;
-            list-style-type: disc;
+
+        /* Specialized scrollbar configuration for long-scrolling framework */
+        ::-webkit-scrollbar {
+            width: 10px;
         }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-soft);
+            border-radius: 5px;
+            border: 2px solid var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hot);
+        }
+
+        /* Fixed Premium Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 8, 19, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            background: linear-gradient(to right, #fff, var(--accent-hot));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-hot);
+        }
+
+        /* High-intensity Scroll Segments */
+        section {
+            min-height: 100vh;
+            padding: 9rem 5% 5rem 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+            position: relative;
+        }
+
+        /* Hero Entry Component */
+        #overview {
+            background: radial-gradient(circle at 85% 15%, rgba(255, 0, 127, 0.15), transparent 45%);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 5rem;
+        }
+
+        .hero-block h1 {
+            font-size: 4.25rem;
+            line-height: 1.1;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-block h1 span {
+            background: linear-gradient(135deg, var(--accent-hot), var(--accent-soft));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-block p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 560px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--accent-hot), #cc0066);
+            color: white;
+            padding: 1.1rem 2.2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 25px rgba(255, 0, 127, 0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(255, 0, 127, 0.55);
+        }
+
+        .hero-frame {
+            position: relative;
+            height: 520px;
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 0, 127, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(1.1) brightness(0.9);
+        }
+
+        /* Sector Tag Layouts */
+        .system-tag {
+            color: var(--accent-hot);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-header {
+            font-size: 2.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4rem;
+        }
+
+        /* Capability Matrix Framework */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .capability-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: border 0.3s, transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 360px;
+        }
+
+        .capability-card:hover {
+            border-color: var(--accent-hot);
+            transform: translateY(-6px);
+        }
+
+        .capability-top i {
+            color: var(--accent-hot);
+            background: rgba(255, 0, 127, 0.08);
+            padding: 1.25rem;
+            border-radius: 14px;
+            margin-bottom: 1.75rem;
+            display: inline-block;
+        }
+
+        .capability-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .capability-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+
+        /* Multi-tier Stack Segment Arrays */
+        .stack-segment {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .stack-segment.invert {
+            grid-template-columns: 1.1fr 1fr;
+        }
+
+        .stack-display {
+            height: 420px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .stack-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stack-info h4 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Analytics Data Framework */
+        .analytics-matrix {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            background: linear-gradient(135deg, var(--bg-panel), rgba(20,16,36,0.3));
+            padding: 3.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .analytics-node h2 {
+            font-size: 3.25rem;
+            font-weight: 900;
+            color: white;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.25rem;
+        }
+
+        .analytics-node h2 span {
+            color: var(--accent-hot);
+        }
+
+        .analytics-node p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        /* Inbound Communication Portal */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 5rem;
+        }
+
+        .portal-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .portal-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: var(--bg-panel);
+            padding: 1.75rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.01);
+        }
+
+        .portal-item i {
+            color: var(--accent-hot);
+            background: rgba(255, 0, 127, 0.05);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .portal-item strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-top: 0.2rem;
+        }
+
+        .portal-form {
+            background: var(--bg-panel);
+            padding: 3.5rem;
+            border-radius: 28px;
+            border: 1px solid var(--border-glow);
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .form-field input, .form-field textarea {
+            width: 100%;
+            padding: 1.1rem;
+            background: rgba(11, 8, 19, 0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-field input:focus, .form-field textarea:focus {
+            outline: none;
+            border-color: var(--accent-hot);
+        }
+
         footer {
-            text-align: center;
-            padding: 20px;
-            background: #004d7a;
-            color: #fff;
-            margin-top: auto;
+            background: #06040a;
+            padding: 3.5rem 5%;
+            border-top: 1px solid rgba(168, 85, 247, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            #overview, .stack-segment, .stack-segment.invert, .portal-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+            .hero-block h1 {
+                font-size: 3rem;
+            }
+            .analytics-matrix {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="hero">
-        <h1>FD CARTALLA SERVICES LLC</h1>
-        <p>Powering your spaces with excellence—expert electrical services for residential, commercial, and industrial needs across Miami and beyond.</p>
-    </div>
 
-    <div class="content">
-        <h2>About Us</h2>
-        <p>FD CARTALLA SERVICES LLC is a trusted electrical service provider based in Miami, Florida. We specialize in a wide range of electrical solutions, offering high-quality installation, maintenance, and repair services for both residential and commercial properties. Our team of certified electricians ensures safety, efficiency, and compliance with all local regulations, delivering reliable results every time.</p>
+    <header>
+        <div class="logo-container">
+            <i data-lucide="terminal"></i> YM CONSULTING
+        </div>
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#vectors">Vectors</a>
+            <a href="#metrics">Metrics</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-        <h2>Our Services</h2>
-        <ul>
-            <li>Residential & Commercial Electrical Installations</li>
-            <li>Lighting Design & Installation</li>
-            <li>Electrical Panel Upgrades & Repairs</li>
-            <li>Energy Efficiency Solutions</li>
-            <li>Emergency Electrical Services</li>
-        </ul>
+    <!-- Section 1: Overview Framework -->
+    <section id="overview">
+        <div class="hero-block">
+            <span class="system-tag">Enterprise Architecture Optimization</span>
+            <h1>High-Tier <span>Scientific & Management</span> Consulting</h1>
+            <p>Deploying specialized computational, operational, and physical systems infrastructure frameworks tailored for structural corporate verification.</p>
+            <a href="#contact" class="action-btn">
+                <span>Request Strategic Evaluation</span>
+                <i data-lucide="chevron-right" size="16"></i>
+            </a>
+        </div>
+        <div class="hero-frame">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=80" alt="High-tech workspace representing professional management and computer systems design operations">
+        </div>
+    </section>
 
-        <h2>Contact Us</h2>
-        <p>Address: 2476 SW 18th St, Miami, FL 33145, USA</p>
-        <p>Email: <a href="mailto:cartalla@fdcartallaservices.shop">cartalla@fdcartallaservices.shop</a></p>
-        <p>Phone: +1 (305) 930-3861</p>
-    </div>
+    <!-- Section 2: Core Expertise Node -->
+    <section id="expertise">
+        <span class="system-tag">Operational Capabilities</span>
+        <h2 class="section-header">Service Classifications</h2>
+        <div class="capabilities-grid">
+            <div class="capability-card">
+                <div class="capability-top">
+                    <i data-lucide="git-branch" size="26"></i>
+                    <h3>Management Consulting</h3>
+                    <p>Streamlining complex matrix environments, structural workflows, and dynamic operational protocols to maximize efficiency models.</p>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="capability-top">
+                    <i data-lucide="binary" size="26"></i>
+                    <h3>Scientific & Technical Advising</h3>
+                    <p>Executing data-driven analytical reviews and structural telemetry assessments matching rigorous corporate benchmarks.</p>
+                </div>
+            </div>
+            <div class="capability-card">
+                <div class="capability-top">
+                    <i data-lucide="globe" size="26"></i>
+                    <h3>Business Consulting, NEC</h3>
+                    <p>Targeted, bespoke entity administration structures and regulatory advisory solutions built for expanding organizations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Detailed Vector Splits -->
+    <section id="vectors">
+        <span class="system-tag">Integration Profiles</span>
+        <h2 class="section-header">Target Technical Vectors</h2>
+
+        <div class="stack-segment">
+            <div class="stack-display">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" alt="Cyber security code visualization representing computer systems design services">
+            </div>
+            <div class="stack-info">
+                <h4>Computer Systems Design & Strategy</h4>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Engineering premium database pipelines, cloud architectures, and digital security infrastructures optimized for localized organizational deployments.</p>
+            </div>
+        </div>
+
+        <div class="stack-segment invert">
+            <div class="stack-info">
+                <h4>Taxation, Audits & Bookkeeping Mapping</h4>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Configuring automated accounting ledgers and rigorous tax preparation infrastructure layers to manage compliance data effectively.</p>
+            </div>
+            <div class="stack-display">
+                <img src="https://images.unsplash.com/photo-1544377193-33dcf4d68fb5?auto=format&fit=crop&w=900&q=80" alt="Complex financial reporting statistics interface display">
+            </div>
+        </div>
+
+        <div class="stack-segment">
+            <div class="stack-display">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Professional design workshop setup showcasing specialized design services">
+            </div>
+            <div class="stack-info">
+                <h4>Specialized Design & Scientific Research</h4>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Spearheading experimental workflow analytics, user experience testing methodologies, and custom tailored spatial design system rollouts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Data Matrix Verification -->
+    <section id="metrics">
+        <span class="system-tag">File Identification</span>
+        <h2 class="section-header">Corporate Analytics Index</h2>
+        
+        <div class="analytics-matrix">
+            <div class="analytics-node">
+                <h2>OR<span>.</span></h2>
+                <p>Jurisdiction Register</p>
+            </div>
+            <div class="analytics-node">
+                <h2>LLC<span>.</span></h2>
+                <p>Entity Allocation</p>
+            </div>
+            <div class="analytics-node">
+                <h2>100<span>%</span></h2>
+                <p>Digital Compliance</p>
+            </div>
+            <div class="analytics-node">
+                <h2>D&B<span>+</span></h2>
+                <p>Data Stream Verified</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Intake Interface Portal -->
+    <section id="contact">
+        <span class="system-tag">Communications Inbound</span>
+        <h2 class="section-header">Initialize Node Contact</h2>
+        
+        <div class="portal-grid">
+            <div class="portal-details">
+                <p style="color: var(--text-muted); font-size: 1.2rem;">Coordinate securely with our operational control center regarding regulatory filing compliance, tracking updates, or comprehensive project requests.</p>
+                
+                <div class="portal-item">
+                    <i data-lucide="mail-check" size="24"></i>
+                    <div>
+                        <small style="color: var(--text-muted);">Encrypted Communication Line</small>
+                        <strong>contact@ymconsulting.org</strong>
+                    </div>
+                </div>
+
+                <div class="portal-item">
+                    <i data-lucide="phone-call" size="24"></i>
+                    <div>
+                        <small style="color: var(--text-muted);">Primary Inbound Voice Switch</small>
+                        <strong>+1 (309) 760-1154</strong>
+                    </div>
+                </div>
+
+                <div class="portal-item">
+                    <i data-lucide="map-pin" size="24"></i>
+                    <div>
+                        <small style="color: var(--text-muted);">Registered Statutory Office</small>
+                        <strong>15589 SW Wren Ln, Beaverton, OR 97007</strong>
+                    </div>
+                </div>
+            </div>
+
+            <form class="portal-form" onsubmit="event.preventDefault();">
+                <div class="form-field">
+                    <input type="text" placeholder="Authorized Enterprise Title" required>
+                </div>
+                <div class="form-field">
+                    <input type="email" placeholder="Secure Communications Email Address" required>
+                </div>
+                <div class="form-field">
+                    <textarea rows="6" placeholder="Describe Project Constraints, Vector Requirements, or Architecture Goals..." required></textarea>
+                </div>
+                <button type="submit" class="action-btn" style="border:none; cursor:pointer; width:100%; justify-content:center;">
+                    <span>Transmit Secure Request</span>
+                </button>
+            </form>
+        </div>
+    </section>
 
     <footer>
-        &copy; 2025 FD CARTALLA SERVICES LLC. All rights reserved.
+        <div>&copy; YM Consulting LLC. All infrastructure rights reserved.</div>
+        <div>Security Standard: TLS 1.3 / AES-256</div>
     </footer>
+
+    <script>
+        // Mount vector icon elements
+        lucide.createIcons();
+    </script>
 </body>
 </html>
